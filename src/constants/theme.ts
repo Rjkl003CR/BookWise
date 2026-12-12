@@ -9,45 +9,52 @@ import { Platform } from 'react-native';
 
 export const Colors = {
   light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
+    primary: '#176078',
+    accent: '#E99A22',
+    text: '#263238',
+    textSecondary: '#68777D',
+    background: '#FAF7F0',
+    surface: '#F0E9DC',
+    backgroundElement: '#FFFFFF',
+    backgroundSelected: '#EAF1EE',
+    border: '#E8E0D3',
+    error: '#B42318',
   },
   dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
+    primary: '#176078',
+    accent: '#E99A22',
+    text: '#EDF3F4',
+    textSecondary: '#A7B5B9',
+    background: '#10181B',
+    surface: '#1B282C',
+    backgroundElement: '#202E33',
+    backgroundSelected: '#263A3D',
+    border: '#304146',
+    error: '#F97066',
   },
 } as const;
 
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
 
+export const Typography = {
+  display: { fontSize: 34, lineHeight: 40, fontWeight: '700' as const },
+  title: { fontSize: 29, lineHeight: 36, fontWeight: '700' as const },
+  subtitle: { fontSize: 21, lineHeight: 28, fontWeight: '600' as const },
+  body: { fontSize: 16, lineHeight: 24, fontWeight: '400' as const },
+  bodyEmphasis: { fontSize: 15, lineHeight: 22, fontWeight: '600' as const },
+  caption: { fontSize: 13, lineHeight: 18, fontWeight: '400' as const },
+  label: { fontSize: 12, lineHeight: 16, fontWeight: '700' as const },
+} as const;
+
 export const Fonts = Platform.select({
   ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
     sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
     mono: 'ui-monospace',
   },
-  default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
-  },
+  default: { sans: 'sans-serif', mono: 'monospace' },
   web: {
-    sans: 'var(--font-display)',
-    serif: 'var(--font-serif)',
-    rounded: 'var(--font-rounded)',
-    mono: 'var(--font-mono)',
+    sans: 'normal',
+    mono: 'monospace',
   },
 });
 
@@ -59,6 +66,35 @@ export const Spacing = {
   four: 24,
   five: 32,
   six: 64,
+} as const;
+
+export const Radii = {
+  control: 12,
+  card: 20,
+  panel: 26,
+  pill: 999,
+} as const;
+
+export const Shadows = {
+  card: {
+    shadowOffset: { width: 0, height: 5 },
+    shadowOpacity: 0.07,
+    shadowRadius: 14,
+    elevation: 3,
+  },
+  floating: {
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.12,
+    shadowRadius: 20,
+    elevation: 6,
+  },
+} as const;
+
+export const IconSizes = {
+  small: 16,
+  medium: 20,
+  large: 24,
+  feature: 32,
 } as const;
 
 export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
