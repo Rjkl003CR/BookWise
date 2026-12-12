@@ -47,6 +47,7 @@ export default function ProtectedLayout() {
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Screen name="(tabs)" />
       <Stack.Screen name="book/[key]" />
+      <Stack.Screen name="profile" />
       <Stack.Screen name="settings" />
     </Stack>
   );

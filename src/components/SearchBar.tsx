@@ -5,7 +5,9 @@ import {
   StyleSheet,
   TextInput,
   View,
+  type StyleProp,
   type TextInputProps,
+  type ViewStyle,
 } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
@@ -14,6 +16,7 @@ import { useTheme } from '@/hooks/use-theme';
 type SearchBarProps = Pick<TextInputProps, 'value' | 'onChangeText' | 'placeholder'> & {
   onSubmit?: () => void;
   onClear?: () => void;
+  surfaceStyle?: StyleProp<ViewStyle>;
 };
 
 export function SearchBar({
@@ -22,6 +25,7 @@ export function SearchBar({
   placeholder = 'Search books or authors',
   onSubmit,
   onClear,
+  surfaceStyle,
 }: SearchBarProps) {
   const theme = useTheme();
   const [isFocused, setIsFocused] = useState(false);
@@ -35,7 +39,8 @@ export function SearchBar({
           backgroundColor: theme.surface,
           borderColor: isFocused ? theme.primary : theme.border,
         },
-        isFocused && { shadowColor: theme.primary },
+        surfaceStyle,
+        isFocused && { borderColor: theme.primary, shadowColor: theme.primary },
       ]}>
       <View style={[styles.searchIcon, { backgroundColor: theme.backgroundSelected }]}>
         <Feather name="search" size={18} color={theme.primary} />

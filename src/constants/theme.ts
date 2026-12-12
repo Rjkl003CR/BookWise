@@ -36,6 +36,42 @@ export const Colors = {
 
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
 
+export const BackdropOverlays = {
+  light: 'rgba(14, 46, 57, 0.35)',
+  dark: 'rgba(10, 22, 27, 0.5)',
+} as const;
+
+export const GlassSurfaces = {
+  light: {
+    card: 'rgba(250, 247, 240, 0.9)',
+    border: 'rgba(232, 224, 211, 0.9)',
+    feature: 'rgba(23, 96, 120, 0.9)',
+    featureBorder: 'rgba(255, 255, 255, 0.22)',
+  },
+  dark: {
+    card: 'rgba(24, 34, 38, 0.9)',
+    border: 'rgba(255, 255, 255, 0.12)',
+    feature: 'rgba(19, 68, 84, 0.9)',
+    featureBorder: 'rgba(255, 255, 255, 0.14)',
+  },
+} as const;
+
+/** Returns theme-matched translucent surface and border styles for glass-layered cards. */
+export function getGlassSurfaces(theme: { background: string; text: string }) {
+  const isDark = theme.background === Colors.dark.background;
+  const glassSurface = isDark ? GlassSurfaces.dark : GlassSurfaces.light;
+
+  return {
+    isDark,
+    glassSurface,
+    cardSurfaceStyle: {
+      backgroundColor: glassSurface.card,
+      borderColor: glassSurface.border,
+      shadowColor: theme.text,
+    },
+  };
+}
+
 export const Typography = {
   display: { fontSize: 34, lineHeight: 40, fontWeight: '700' as const },
   title: { fontSize: 29, lineHeight: 36, fontWeight: '700' as const },

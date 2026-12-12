@@ -10,9 +10,8 @@ import { useTheme } from '@/hooks/use-theme';
 
 const tabItems = [
   { name: 'home', href: '/(protected)/(tabs)', icon: 'home', label: 'Home' },
-  { name: 'explore', href: '/explore', icon: 'search', label: 'Explore' },
-  { name: 'library', href: '/library', icon: 'bookmark', label: 'My Library' },
-  { name: 'profile', href: '/profile', icon: 'user', label: 'Profile' },
+  { name: 'explore', href: '/(protected)/(tabs)/explore', icon: 'search', label: 'Explore' },
+  { name: 'library', href: '/(protected)/(tabs)/library', icon: 'bookmark', label: 'My Library' },
 ] as const;
 
 export default function AppTabs() {
@@ -31,26 +30,16 @@ export default function AppTabs() {
             borderColor: theme.border,
           },
         ]}>
-        <View
-          style={[
-            styles.tabBar,
-            { backgroundColor: theme.backgroundElement, shadowColor: theme.text },
-          ]}>
-          {tabItems.map((item) => (
-            <TabTrigger
-              key={item.name}
-              name={item.name}
-              href={item.href}
-              accessibilityRole="tab"
-              style={styles.trigger}>
-              <TabContent
-                icon={item.icon}
-                label={item.label}
-                route={item.name}
-              />
-            </TabTrigger>
-          ))}
-        </View>
+        {tabItems.map((item) => (
+          <TabTrigger
+            key={item.name}
+            name={item.name}
+            href={item.href}
+            accessibilityRole="tab"
+            style={styles.trigger}>
+            <TabContent icon={item.icon} label={item.label} route={item.name} />
+          </TabTrigger>
+        ))}
       </TabList>
     </Tabs>
   );
@@ -106,22 +95,22 @@ const styles = StyleSheet.create({
     right: 0,
     bottom: 0,
     zIndex: 10,
+    width: '100%',
+    maxWidth: MaxContentWidth,
+    alignSelf: 'center',
     borderTopWidth: StyleSheet.hairlineWidth,
     paddingTop: Spacing.two,
     paddingHorizontal: Spacing.two,
     alignItems: 'center',
-  },
-  tabBar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    width: '100%',
-    maxWidth: MaxContentWidth,
-    borderRadius: Radii.panel,
+    justifyContent: 'space-between',
     ...Shadows.floating,
   },
   trigger: {
     flex: 1,
     minWidth: 0,
+    minHeight: 52,
+    alignItems: 'center',
+    justifyContent: 'center',
     padding: 0,
   },
   tabContent: {

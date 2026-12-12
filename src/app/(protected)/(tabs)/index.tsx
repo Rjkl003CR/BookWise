@@ -5,9 +5,11 @@ import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { ArtworkBackdrop } from '@/components/ArtworkBackdrop';
 import { BookCard } from '@/components/BookCard';
 import { CategoryChip } from '@/components/CategoryChip';
 import { EmptyState } from '@/components/EmptyState';
+import { HeaderActions } from '@/components/HeaderActions';
 import { LoadingIndicator } from '@/components/LoadingIndicator';
 import { SearchBar } from '@/components/SearchBar';
 import { SectionHeader } from '@/components/SectionHeader';
@@ -18,7 +20,7 @@ import type { LibraryEntry } from '@/features/library/library-slice';
 import { useSearchBooksInfiniteQuery } from '@/features/open-library/open-library-api';
 import { useTheme } from '@/hooks/use-theme';
 import { flattenUniqueBooks } from '@/utils/open-library';
-import { BottomTabInset } from '@/constants/theme';
+import { BottomTabInset, getGlassSurfaces, Radii, Shadows, Spacing } from '@/constants/theme';
 
 const categories = ['All', 'Fiction', 'Fantasy', 'Mystery', 'Romance', 'History', 'Science'];
 
@@ -56,6 +58,12 @@ export default function HomeTabScreen() {
     [recommendedQuery.currentData?.pages],
   );
   const featuredBook = popularBooks[0];
+  const { glassSurface, cardSurfaceStyle } = getGlassSurfaces(theme);
+  const featureSurfaceStyle = {
+    backgroundColor: glassSurface.feature,
+    borderColor: glassSurface.featureBorder,
+    shadowColor: theme.text,
+  };
   const explore = () => {
     const query = search.trim();
     router.push(
@@ -66,57 +74,43 @@ export default function HomeTabScreen() {
   };
 
   return (
-    <SafeAreaView
-      edges={['top', 'left', 'right']}
-      style={[styles.safeArea, { backgroundColor: theme.background }]}>
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        keyboardShouldPersistTaps="handled"
-        contentContainerStyle={styles.content}>
-        <View style={styles.header}>
-          <View style={styles.brand}>
-            <BookWiseMark size={36} />
-            <ThemedText type="smallBold" style={styles.brandName}>
-              BookWise
-            </ThemedText>
-          </View>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Open profile"
-            onPress={() => router.push('/(protected)/(tabs)/profile')}
-            style={[styles.avatar, { backgroundColor: theme.backgroundSelected }]}>
-            {user?.image ? (
-              <Image
-                source={{ uri: user.image }}
-                contentFit="cover"
-                style={styles.avatarImage}
-                accessibilityLabel="Profile photo"
-              />
-            ) : (
-              <ThemedText type="smallBold" style={{ color: theme.primary }}>
-                {(fullName || user?.username || 'B').slice(0, 1).toUpperCase()}
+    <View style={[styles.container, { backgroundColor: theme.background }]}>
+      <ArtworkBackdrop />
+      <SafeAreaView edges={['top', 'left', 'right']} style={styles.safeArea}>
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+          contentContainerStyle={styles.content}>
+          <View style={[styles.glassCard, styles.heroCard, cardSurfaceStyle]}>
+            <View style={styles.header}>
+              <View style={styles.brand}>
+                <BookWiseMark size={36} />
+                <ThemedText type="smallBold" style={styles.brandName}>
+                  BookWise
+                </ThemedText>
+              </View>
+              <HeaderActions />
+            </View>
+
+            <View style={styles.welcome}>
+              <ThemedText type="title">
+                {fullName ? `Good to see you,\n${fullName.split(' ')[0]}.` : 'Find your next\nfavorite read.'}
               </ThemedText>
-            )}
-          </Pressable>
-        </View>
+              <ThemedText type="small" themeColor="textSecondary">
+                A new story is never far away.
+              </ThemedText>
+            </View>
+          </View>
 
-        <View style={styles.welcome}>
-          <ThemedText type="title">
-            {fullName ? `Good to see you,\n${fullName.split(' ')[0]}.` : 'Find your next\nfavorite read.'}
-          </ThemedText>
-          <ThemedText type="small" themeColor="textSecondary">
-            A new story is never far away.
-          </ThemedText>
-        </View>
+          <SearchBar
+            value={search}
+            onChangeText={setSearch}
+            onSubmit={explore}
+            onClear={() => setSearch('')}
+            surfaceStyle={cardSurfaceStyle}
+          />
 
-        <SearchBar
-          value={search}
-          onChangeText={setSearch}
-          onSubmit={explore}
-          onClear={() => setSearch('')}
-        />
-
-        <View style={[styles.feature, { backgroundColor: theme.primary }]}>
+          <View style={[styles.feature, featureSurfaceStyle]}>
           <View style={styles.featureCopy}>
             <ThemedText type="eyebrow" style={styles.featureEyebrow}>
               A GOOD PLACE TO START
@@ -150,7 +144,7 @@ export default function HomeTabScreen() {
           )}
         </View>
 
-        <View style={styles.section}>
+        <View style={[styles.section, styles.glassCard, cardSurfaceStyle]}>
           <SectionHeader
             title="Browse by category"
             subtitle="Choose a subject to shape your picks."
@@ -160,6 +154,7 @@ export default function HomeTabScreen() {
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
+            style={styles.sectionScroller}
             contentContainerStyle={styles.categoryList}>
             {categories.map((item) => (
               <CategoryChip
@@ -172,7 +167,7 @@ export default function HomeTabScreen() {
           </ScrollView>
         </View>
 
-        <View style={styles.section}>
+        <View style={[styles.section, styles.glassCard, cardSurfaceStyle]}>
           <SectionHeader
             title="Popular books"
             subtitle="Reader favorites from Open Library"
@@ -192,6 +187,7 @@ export default function HomeTabScreen() {
             <ScrollView
               horizontal
               showsHorizontalScrollIndicator={false}
+              style={styles.sectionScroller}
               contentContainerStyle={styles.bookList}>
               {popularBooks.slice(1, 11).map((book) => (
                 <BookCard key={book.key} book={book} />
@@ -202,7 +198,7 @@ export default function HomeTabScreen() {
           )}
         </View>
 
-        <View style={styles.section}>
+        <View style={[styles.section, styles.glassCard, cardSurfaceStyle]}>
           <SectionHeader
             title="Recommended reads"
             subtitle="A few thoughtful classics to explore"
@@ -222,6 +218,7 @@ export default function HomeTabScreen() {
             <ScrollView
               horizontal
               showsHorizontalScrollIndicator={false}
+              style={styles.sectionScroller}
               contentContainerStyle={styles.bookList}>
               {recommendedBooks.slice(0, 10).map((book) => (
                 <BookCard key={book.key} book={book} />
@@ -232,7 +229,7 @@ export default function HomeTabScreen() {
           )}
         </View>
 
-        <View style={styles.section}>
+        <View style={[styles.section, styles.glassCard, cardSurfaceStyle]}>
           <SectionHeader
             title="Recently saved"
             subtitle="Your personal bookshelf, all in one place."
@@ -243,6 +240,7 @@ export default function HomeTabScreen() {
             <ScrollView
               horizontal
               showsHorizontalScrollIndicator={false}
+              style={styles.sectionScroller}
               contentContainerStyle={styles.bookList}>
               {recentBooks.map((book: LibraryEntry) => (
                 <BookCard key={book.key} book={book} />
@@ -258,18 +256,22 @@ export default function HomeTabScreen() {
           )}
         </View>
 
-        <View style={styles.note}>
+        <View style={[styles.note, styles.glassCard, cardSurfaceStyle]}>
           <Feather name="bookmark" color={theme.accent} size={18} />
           <ThemedText type="small" themeColor="textSecondary" style={styles.noteText}>
             A little reading can open up a whole new world.
           </ThemedText>
         </View>
-      </ScrollView>
-    </SafeAreaView>
+        </ScrollView>
+      </SafeAreaView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
   safeArea: {
     flex: 1,
   },
@@ -281,6 +283,9 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: 720,
     alignSelf: 'center',
+  },
+  heroCard: {
+    gap: 14,
   },
   header: {
     flexDirection: 'row',
@@ -295,29 +300,19 @@ const styles = StyleSheet.create({
   brandName: {
     fontSize: 18,
   },
-  avatar: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  avatarImage: {
-    width: '100%',
-    height: '100%',
-  },
   welcome: {
-    gap: 8,
-    paddingTop: 4,
+    gap: 6,
   },
   feature: {
     minHeight: 190,
     borderRadius: 22,
+    borderWidth: StyleSheet.hairlineWidth,
     overflow: 'hidden',
     padding: 20,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    ...Shadows.card,
   },
   featureCopy: {
     flex: 1,
@@ -359,21 +354,30 @@ const styles = StyleSheet.create({
   },
   categoryList: {
     gap: 8,
-    paddingRight: 20,
+    paddingHorizontal: Spacing.three,
   },
   section: {
     gap: 16,
   },
+  glassCard: {
+    borderRadius: Radii.card,
+    borderWidth: StyleSheet.hairlineWidth,
+    padding: Spacing.three,
+    overflow: 'hidden',
+    ...Shadows.card,
+  },
+  sectionScroller: {
+    marginHorizontal: -Spacing.three,
+  },
   bookList: {
     gap: 12,
-    paddingVertical: 2,
-    paddingRight: 20,
+    paddingVertical: 4,
+    paddingHorizontal: Spacing.three,
   },
   note: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 9,
-    paddingVertical: 4,
   },
   noteText: {
     flex: 1,

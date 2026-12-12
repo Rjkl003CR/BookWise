@@ -1,8 +1,11 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 
+export type OnboardingNextRoute = '/login' | '/register';
+
 type OnboardingState = {
   completed: boolean;
+  nextRoute: OnboardingNextRoute;
   status: 'loading' | 'ready' | 'error';
   error: string | null;
 };
@@ -10,6 +13,7 @@ type OnboardingState = {
 const STORAGE_KEY = 'bookwise.onboarding-completed.v1';
 const initialState: OnboardingState = {
   completed: false,
+  nextRoute: '/login',
   status: 'loading',
   error: null,
 };
@@ -34,12 +38,13 @@ export const hydrateOnboarding = createAsyncThunk<
 });
 
 export const completeOnboarding = createAsyncThunk<
-  void,
-  void,
+  OnboardingNextRoute,
+  OnboardingNextRoute | void,
   { rejectValue: string }
->('onboarding/complete', async (_, { rejectWithValue }) => {
+>('onboarding/complete', async (nextRoute, { rejectWithValue }) => {
   try {
     await AsyncStorage.setItem(STORAGE_KEY, 'true');
+    return nextRoute ?? '/login';
   } catch (error) {
     return rejectWithValue(getErrorMessage(error));
   }
@@ -68,8 +73,9 @@ const onboardingSlice = createSlice({
       .addCase(completeOnboarding.pending, (state) => {
         state.error = null;
       })
-      .addCase(completeOnboarding.fulfilled, (state) => {
+      .addCase(completeOnboarding.fulfilled, (state, { payload }) => {
         state.completed = true;
+        state.nextRoute = payload;
         state.status = 'ready';
         state.error = null;
       })

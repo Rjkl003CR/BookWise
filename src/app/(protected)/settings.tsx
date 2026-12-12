@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { ScreenTopBar } from '@/components/HeaderActions';
 import { ThemedText } from '@/components/themed-text';
 import { signOut } from '@/features/auth/auth-slice';
 import { setThemePreference, type ThemePreference } from '@/features/settings/settings-slice';
@@ -72,17 +73,7 @@ export default function SettingsScreen() {
       <ScrollView
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Go back"
-          onPress={() => router.back()}
-          hitSlop={8}
-          style={styles.backButton}>
-          <Feather name="arrow-left" size={18} color={theme.primary} />
-          <ThemedText type="smallBold" style={{ color: theme.primary }}>
-            Back
-          </ThemedText>
-        </Pressable>
+        <ScreenTopBar />
 
         <View style={styles.heading}>
           <ThemedText type="eyebrow" style={{ color: theme.primary }}>
@@ -232,13 +223,6 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: 720,
     alignSelf: 'center',
-  },
-  backButton: {
-    minHeight: 44,
-    flexDirection: 'row',
-    alignItems: 'center',
-    alignSelf: 'flex-start',
-    gap: Spacing.two,
   },
   heading: {
     gap: Spacing.two,

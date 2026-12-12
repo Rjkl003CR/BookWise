@@ -12,6 +12,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { BookCard } from '@/components/BookCard';
 import { CategoryChip } from '@/components/CategoryChip';
 import { EmptyState } from '@/components/EmptyState';
+import { HeaderActions } from '@/components/HeaderActions';
 import { LoadingIndicator } from '@/components/LoadingIndicator';
 import { SearchBar } from '@/components/SearchBar';
 import { SectionHeader } from '@/components/SectionHeader';
@@ -85,10 +86,15 @@ function ExploreResults({ initialQuery }: { initialQuery: string }) {
   const listHeader = (
     <View style={styles.listHeader}>
       <View style={[styles.heading, { backgroundColor: theme.surface }]}>
-        <ThemedText type="eyebrow" style={{ color: theme.primary }}>
-          OPEN LIBRARY
-        </ThemedText>
-        <ThemedText type="title">Explore</ThemedText>
+        <View style={styles.headingTop}>
+          <View style={styles.headingCopy}>
+            <ThemedText type="eyebrow" style={{ color: theme.primary }}>
+              OPEN LIBRARY
+            </ThemedText>
+            <ThemedText type="title">Explore</ThemedText>
+          </View>
+          <HeaderActions />
+        </View>
         <ThemedText type="small" themeColor="textSecondary">
           Find your next read by title, author, or subject.
         </ThemedText>
@@ -221,6 +227,16 @@ const styles = StyleSheet.create({
     gap: 8,
     padding: 18,
     borderRadius: 20,
+  },
+  headingTop: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    justifyContent: 'space-between',
+    gap: 12,
+  },
+  headingCopy: {
+    flex: 1,
+    gap: 4,
   },
   categories: {
     gap: 8,

@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { BookCard } from '@/components/BookCard';
 import { CategoryChip } from '@/components/CategoryChip';
 import { EmptyState } from '@/components/EmptyState';
+import { HeaderActions } from '@/components/HeaderActions';
 import { LoadingIndicator } from '@/components/LoadingIndicator';
 import { SectionHeader } from '@/components/SectionHeader';
 import { ThemedText } from '@/components/themed-text';
@@ -41,13 +42,18 @@ export default function LibraryTabScreen() {
 
   const listHeader = (
     <View style={styles.header}>
-      <ThemedText type="eyebrow" style={{ color: theme.primary }}>
-        YOUR PERSONAL BOOKSHELF
-      </ThemedText>
-      <SectionHeader
-        title="My Library"
-        subtitle={`${books.length} ${books.length === 1 ? 'book' : 'books'} saved`}
-      />
+      <View style={styles.headerTop}>
+        <View style={styles.headerCopy}>
+          <ThemedText type="eyebrow" style={{ color: theme.primary }}>
+            YOUR PERSONAL BOOKSHELF
+          </ThemedText>
+          <SectionHeader
+            title="My Library"
+            subtitle={`${books.length} ${books.length === 1 ? 'book' : 'books'} saved`}
+          />
+        </View>
+        <HeaderActions />
+      </View>
       {books.length ? (
         <ScrollView
           horizontal
@@ -135,6 +141,16 @@ const styles = StyleSheet.create({
   header: {
     gap: 16,
     paddingBottom: 8,
+  },
+  headerTop: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    justifyContent: 'space-between',
+    gap: 12,
+  },
+  headerCopy: {
+    flex: 1,
+    gap: 6,
   },
   filters: {
     gap: 8,

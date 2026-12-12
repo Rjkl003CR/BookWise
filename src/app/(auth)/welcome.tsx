@@ -4,12 +4,13 @@ import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { ArtworkBackdrop } from '@/components/ArtworkBackdrop';
 import { BookWiseMark } from '@/components/BookWiseMark';
 import { ThemedText } from '@/components/themed-text';
 import { completeOnboarding } from '@/features/onboarding/onboarding-slice';
 import { useTheme } from '@/hooks/use-theme';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
-import { Radii, Shadows, Spacing } from '@/constants/theme';
+import { getGlassSurfaces, Radii, Shadows, Spacing } from '@/constants/theme';
 
 type NextRoute = '/login' | '/register';
 
@@ -19,12 +20,13 @@ export default function WelcomeScreen() {
   const onboardingError = useAppSelector((state) => state.onboarding.error);
   const [isContinuing, setIsContinuing] = useState(false);
   const [requestError, setRequestError] = useState<string | null>(null);
+  const { isDark, cardSurfaceStyle } = getGlassSurfaces(theme);
 
   const continueTo = async (route: NextRoute) => {
     setRequestError(null);
     setIsContinuing(true);
     try {
-      await dispatch(completeOnboarding()).unwrap();
+      await dispatch(completeOnboarding(route)).unwrap();
       router.replace(route);
     } catch (error) {
       setRequestError(
@@ -38,123 +40,147 @@ export default function WelcomeScreen() {
   };
 
   return (
-    <SafeAreaView
-      style={[styles.safeArea, { backgroundColor: theme.background }]}
-      edges={['top', 'left', 'right', 'bottom']}>
-      <ScrollView
-        contentContainerStyle={styles.content}
-        showsVerticalScrollIndicator={false}
-        keyboardShouldPersistTaps="handled">
-        <View style={styles.brandRow}>
-          <BookWiseMark size={42} />
-          <ThemedText type="smallBold">BookWise</ThemedText>
-        </View>
+    <View style={[styles.container, { backgroundColor: theme.background }]}>
+      <ArtworkBackdrop />
+      <SafeAreaView
+        style={styles.safeArea}
+        edges={['top', 'left', 'right', 'bottom']}>
+        <ScrollView
+          contentContainerStyle={styles.content}
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled">
+          <View style={[styles.brandRow, cardSurfaceStyle]}>
+            <BookWiseMark size={38} />
+            <ThemedText type="smallBold">BookWise</ThemedText>
+          </View>
 
-        <View
-          accessibilityElementsHidden
-          importantForAccessibility="no-hide-descendants"
-          style={styles.illustration}>
-          <View style={[styles.orbit, { backgroundColor: theme.backgroundSelected }]} />
           <View
-            style={[
-              styles.backBook,
-              styles.leftBook,
-              { backgroundColor: theme.surface, borderColor: theme.border },
-            ]}>
-            <View style={[styles.bookSpine, { backgroundColor: theme.accent }]} />
-            <Feather name="bookmark" size={24} color={theme.primary} />
+            accessibilityElementsHidden
+            importantForAccessibility="no-hide-descendants"
+            style={styles.illustration}>
+            <View
+              style={[
+                styles.orbit,
+                {
+                  backgroundColor: isDark
+                    ? 'rgba(24, 34, 38, 0.55)'
+                    : 'rgba(250, 247, 240, 0.48)',
+                },
+              ]}
+            />
+            <View
+              style={[
+                styles.backBook,
+                styles.leftBook,
+                { backgroundColor: theme.surface, borderColor: theme.border },
+              ]}>
+              <View style={[styles.bookSpine, { backgroundColor: theme.accent }]} />
+              <Feather name="bookmark" size={24} color={theme.primary} />
+            </View>
+            <View
+              style={[
+                styles.backBook,
+                styles.rightBook,
+                { backgroundColor: theme.primary, borderColor: theme.primary },
+              ]}>
+              <View style={[styles.bookSpine, styles.lightSpine]} />
+              <Feather name="feather" size={26} color="#FFFFFF" />
+            </View>
+            <View
+              style={[
+                styles.frontBook,
+                { backgroundColor: theme.backgroundElement, borderColor: theme.border },
+              ]}>
+              <View style={[styles.coverBand, { backgroundColor: theme.accent }]} />
+              <View style={styles.coverContent}>
+                <BookWiseMark size={58} />
+                <ThemedText type="smallBold" style={styles.coverLabel}>
+                  A WORLD
+                </ThemedText>
+                <ThemedText type="smallBold" style={styles.coverLabel}>
+                  OF STORIES
+                </ThemedText>
+              </View>
+            </View>
+            <View style={[styles.sparkle, styles.sparkleTop, { backgroundColor: theme.accent }]} />
+            <View
+              style={[
+                styles.sparkle,
+                styles.sparkleBottom,
+                { backgroundColor: theme.primary },
+              ]}
+            />
           </View>
-          <View
-            style={[
-              styles.backBook,
-              styles.rightBook,
-              { backgroundColor: theme.primary, borderColor: theme.primary },
-            ]}>
-            <View style={[styles.bookSpine, styles.lightSpine]} />
-            <Feather name="feather" size={26} color="#FFFFFF" />
-          </View>
-          <View
-            style={[
-              styles.frontBook,
-              { backgroundColor: theme.backgroundElement, borderColor: theme.border },
-            ]}>
-            <View style={[styles.coverBand, { backgroundColor: theme.accent }]} />
-            <View style={styles.coverContent}>
-              <BookWiseMark size={58} />
-              <ThemedText type="smallBold" style={styles.coverLabel}>
-                A WORLD
+
+          <View style={[styles.panelCard, cardSurfaceStyle]}>
+            <View style={styles.copy}>
+              <ThemedText type="display" style={styles.heading}>
+                Every book opens a new world.
               </ThemedText>
-              <ThemedText type="smallBold" style={styles.coverLabel}>
-                OF STORIES
+              <ThemedText type="small" themeColor="textSecondary" style={styles.description}>
+                Find stories worth keeping, explore new ideas, and make your reading life feel like
+                yours.
               </ThemedText>
             </View>
+
+            {onboardingError || requestError ? (
+              <ThemedText type="caption" style={[styles.errorText, { color: theme.error }]}>
+                {requestError ?? onboardingError}
+              </ThemedText>
+            ) : null}
+
+            <View style={styles.actions}>
+              <Pressable
+                accessibilityRole="button"
+                disabled={isContinuing}
+                onPress={() => void continueTo('/register')}
+                style={({ pressed }) => [
+                  styles.primaryButton,
+                  { backgroundColor: theme.primary },
+                  pressed && !isContinuing && styles.pressed,
+                  isContinuing && styles.disabled,
+                ]}>
+                <ThemedText type="smallBold" style={styles.primaryLabel}>
+                  {isContinuing ? 'One moment...' : 'Get Started'}
+                </ThemedText>
+                <Feather name="arrow-right" size={18} color="#FFFFFF" />
+              </Pressable>
+              <Pressable
+                accessibilityRole="button"
+                disabled={isContinuing}
+                onPress={() => void continueTo('/login')}
+                style={({ pressed }) => [
+                  styles.secondaryButton,
+                  {
+                    backgroundColor: theme.backgroundSelected,
+                    borderColor: theme.border,
+                  },
+                  pressed && !isContinuing && styles.secondaryPressed,
+                ]}>
+                <ThemedText
+                  type="smallBold"
+                  style={{ color: isDark ? theme.text : theme.primary }}>
+                  I already have an account
+                </ThemedText>
+              </Pressable>
+            </View>
           </View>
-          <View style={[styles.sparkle, styles.sparkleTop, { backgroundColor: theme.accent }]} />
-          <View
-            style={[
-              styles.sparkle,
-              styles.sparkleBottom,
-              { backgroundColor: theme.primary },
-            ]}
-          />
-        </View>
-
-        <View style={styles.copy}>
-          <ThemedText type="display" style={styles.heading}>
-            Every book opens a new world.
-          </ThemedText>
-          <ThemedText type="small" themeColor="textSecondary" style={styles.description}>
-            Find stories worth keeping, explore new ideas, and make your reading life feel like
-            yours.
-          </ThemedText>
-        </View>
-
-        {onboardingError || requestError ? (
-          <ThemedText type="caption" style={{ color: theme.error, textAlign: 'center' }}>
-            {requestError ?? onboardingError}
-          </ThemedText>
-        ) : null}
-
-        <View style={styles.actions}>
-          <Pressable
-            accessibilityRole="button"
-            disabled={isContinuing}
-            onPress={() => void continueTo('/register')}
-            style={({ pressed }) => [
-              styles.primaryButton,
-              { backgroundColor: theme.primary },
-              pressed && !isContinuing && styles.pressed,
-              isContinuing && styles.disabled,
-            ]}>
-            <ThemedText type="smallBold" style={styles.primaryLabel}>
-              {isContinuing ? 'One moment...' : 'Get Started'}
-            </ThemedText>
-            <Feather name="arrow-right" size={18} color="#FFFFFF" />
-          </Pressable>
-          <Pressable
-            accessibilityRole="button"
-            disabled={isContinuing}
-            onPress={() => void continueTo('/login')}
-            style={({ pressed }) => [
-              styles.secondaryButton,
-              pressed && !isContinuing && styles.secondaryPressed,
-            ]}>
-            <ThemedText type="smallBold" style={{ color: theme.primary }}>
-              I already have an account
-            </ThemedText>
-          </Pressable>
-        </View>
-      </ScrollView>
-    </SafeAreaView>
+        </ScrollView>
+      </SafeAreaView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
   safeArea: {
     flex: 1,
   },
   content: {
     flexGrow: 1,
+    justifyContent: 'space-between',
     width: '100%',
     maxWidth: 560,
     alignSelf: 'center',
@@ -164,12 +190,18 @@ const styles = StyleSheet.create({
     gap: Spacing.three,
   },
   brandRow: {
+    alignSelf: 'flex-start',
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.two,
+    paddingVertical: Spacing.one + 2,
+    paddingHorizontal: Spacing.three - 2,
+    borderRadius: Radii.panel,
+    borderWidth: StyleSheet.hairlineWidth,
+    ...Shadows.card,
   },
   illustration: {
-    height: 274,
+    height: 256,
     width: '100%',
     alignItems: 'center',
     justifyContent: 'center',
@@ -180,7 +212,6 @@ const styles = StyleSheet.create({
     width: 226,
     height: 226,
     borderRadius: Radii.pill,
-    opacity: 0.72,
   },
   backBook: {
     position: 'absolute',
@@ -224,7 +255,6 @@ const styles = StyleSheet.create({
     gap: 7,
   },
   coverLabel: {
-    color: '#263238',
     fontSize: 10,
     letterSpacing: 1,
     lineHeight: 13,
@@ -245,6 +275,13 @@ const styles = StyleSheet.create({
     width: 7,
     height: 7,
   },
+  panelCard: {
+    borderRadius: Radii.card,
+    borderWidth: StyleSheet.hairlineWidth,
+    padding: Spacing.four - 4,
+    gap: Spacing.three,
+    ...Shadows.card,
+  },
   copy: {
     gap: Spacing.two,
     alignItems: 'center',
@@ -257,6 +294,9 @@ const styles = StyleSheet.create({
     maxWidth: 430,
     textAlign: 'center',
     lineHeight: 24,
+  },
+  errorText: {
+    textAlign: 'center',
   },
   actions: {
     gap: Spacing.two,
@@ -278,6 +318,7 @@ const styles = StyleSheet.create({
   secondaryButton: {
     minHeight: 48,
     borderRadius: Radii.control,
+    borderWidth: StyleSheet.hairlineWidth,
     paddingHorizontal: Spacing.three,
     alignItems: 'center',
     justifyContent: 'center',
@@ -287,7 +328,7 @@ const styles = StyleSheet.create({
     transform: [{ scale: 0.99 }],
   },
   secondaryPressed: {
-    backgroundColor: '#EAF1EE',
+    opacity: 0.84,
   },
   disabled: {
     opacity: 0.7,

@@ -1,11 +1,12 @@
 import { Image } from 'expo-image';
 import Feather from '@expo/vector-icons/Feather';
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { EmptyState } from '@/components/EmptyState';
+import { ScreenTopBar } from '@/components/HeaderActions';
 import { LoadingIndicator } from '@/components/LoadingIndicator';
 import { SectionHeader } from '@/components/SectionHeader';
 import { ThemedText } from '@/components/themed-text';
@@ -108,16 +109,7 @@ export default function BookDetailsScreen() {
       <ScrollView
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Go back"
-          onPress={() => router.back()}
-          style={[styles.backButton, { backgroundColor: theme.backgroundElement }]}>
-          <Feather name="arrow-left" size={18} color={theme.primary} />
-          <ThemedText type="smallBold" style={{ color: theme.primary }}>
-            Back
-          </ThemedText>
-        </Pressable>
+        <ScreenTopBar backSurface />
 
         <View style={[styles.hero, { backgroundColor: theme.backgroundElement }]}>
           {coverUrl && !coverFailed ? (
@@ -347,15 +339,6 @@ const styles = StyleSheet.create({
     maxWidth: 720,
     width: '100%',
     alignSelf: 'center',
-  },
-  backButton: {
-    minHeight: 44,
-    alignSelf: 'flex-start',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: Spacing.two,
-    paddingHorizontal: Spacing.two,
-    borderRadius: Radii.control,
   },
   hero: {
     flexDirection: 'row',

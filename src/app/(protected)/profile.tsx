@@ -7,13 +7,14 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { BookCard } from '@/components/BookCard';
 import { EmptyState } from '@/components/EmptyState';
+import { ScreenTopBar } from '@/components/HeaderActions';
 import { SectionHeader } from '@/components/SectionHeader';
 import { ThemedText } from '@/components/themed-text';
 import { signOut } from '@/features/auth/auth-slice';
 import type { LibraryEntry } from '@/features/library/library-slice';
 import { useTheme } from '@/hooks/use-theme';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
-import { BottomTabInset, Radii, Shadows, Spacing } from '@/constants/theme';
+import { Radii, Shadows, Spacing } from '@/constants/theme';
 
 function errorMessage(error: unknown): string {
   if (error instanceof Error) {
@@ -71,6 +72,8 @@ export default function ProfileTabScreen() {
       <ScrollView
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}>
+        <ScreenTopBar />
+
         <View style={styles.heading}>
           <ThemedText type="eyebrow" style={{ color: theme.primary }}>
             YOUR READING SPACE
@@ -278,8 +281,8 @@ const styles = StyleSheet.create({
   },
   content: {
     paddingHorizontal: Spacing.three,
-    paddingTop: Spacing.four,
-    paddingBottom: BottomTabInset + 32,
+    paddingTop: Spacing.two,
+    paddingBottom: 36,
     gap: Spacing.four,
     width: '100%',
     maxWidth: 720,
