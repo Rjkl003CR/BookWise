@@ -1,56 +1,91 @@
-# Welcome to your Expo app 👋
+# BookWise 📚
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+### Discover your next favourite book.
 
-## Get started
+BookWise is a mobile book discovery and reading management application
 
-1. Install dependencies
+## 1. Project Information
 
-   ```bash
-   npm install
-   ```
+| Item           | Details         |
+| -------------- | --------------- |
+| Application    | BookWise        |
+| Student Index  | 234176          |
+| Domain         | Books & Reading |
+| Assigned Twist | Infinite Scroll |
+| Platform       | Android / iOS   |
 
-2. Start the app
+## 2. Key Features
 
-   ```bash
-   npx expo start
-   ```
+- User authentication using DummyJSON API.
+- Secure authentication token storage using Expo SecureStore.
+- Discover and search books using Open Library API.
+- View detailed book information.
+- Save and manage favourite books.
+- Track reading status and progress.
+- Infinite scrolling with paginated API requests.
+- Loading, error, and empty states.
+- Light, Dark, and System themes.
 
-In the output, you'll find options to open the app in a
+## 3. Technology Stack
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- React Native and Expo
+- TypeScript
+- Expo Router
+- Redux Toolkit and RTK Query
+- DummyJSON API
+- Open Library API
+- Expo SecureStore
+- AsyncStorage
+- Jest
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## 5. Architecture
 
-## Get a fresh project
+The application follows a feature-based architecture.
 
-When you're ready, run:
-
-```bash
-npm run reset-project
+```text
+src/
+├── app/          # Screens and navigation
+├── components/   # Reusable UI components
+├── features/     # Application features
+├── services/     # Secure session storage
+├── store/        # Redux store and hooks
+├── types/        # TypeScript types
+├── utils/        # Helper functions
+└── __tests__/    # Automated tests
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## 6. Key Technical Decisions
 
-### Other setup steps
+1. **Feature-based architecture:** Keeps application features modular and maintainable.
+2. **SecureStore:** Stores authentication tokens securely instead of using AsyncStorage.
+3. **Redux Toolkit:** Manages shared application state, while RTK Query handles API data fetching and caching.
+4. **Infinite Scroll:** Uses pagination and duplicate prevention for continuous book discovery.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## 7. Setup and Installation
 
-## Learn more
+Clone the repository:
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+git clone https://github.com/Rjkl003CR/BookWise.git
+cd BookWise
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Install dependencies:
 
-## Join the community
+```bash
+npm install
+```
 
-Join our community of developers creating universal apps.
+Start the application:
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+npx expo start
+```
+
+## Author
+
+**Chamathka Ranathunga**  
+Faculty of Information Technology  
+University of Moratuwa
+
+GitHub: [Rjkl003CR](https://github.com/Rjkl003CR)
