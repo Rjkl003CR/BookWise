@@ -1,3 +1,33 @@
+jest.mock('react-native-reanimated', () => {
+  const React = require('react');
+  const { View } = require('react-native');
+  return {
+    __esModule: true,
+    default: {
+      View: (props) => React.createElement(View, props, props.children),
+    },
+    FadeIn: { duration: () => ({}) },
+    useSharedValue: (initial) => {
+      let current = initial;
+      return {
+        get value() {
+          return current;
+        },
+        set value(next) {
+          current = next;
+        },
+        get: () => current,
+        set: (next) => {
+          current = typeof next === 'function' ? next(current) : next;
+        },
+      };
+    },
+    useAnimatedStyle: (fn) => fn(),
+    withSequence: (...values) => values[values.length - 1],
+    withSpring: (value) => value,
+  };
+});
+
 jest.mock('expo-symbols', () => ({
   SymbolView: () => null,
 }));

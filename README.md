@@ -244,7 +244,11 @@ npx expo lint
 
 ## 14. Demo Video
 
-- **Demo Video Link:** _[Add your screen-re]_
+- **Demo Video Link:** _[https://drive.google.com/drive/folders/1p-S4TYKZZW5Oaq2lFd-5rzXGIMr4KGk9?usp=drive_link]
+
+
+
+
 
 
 

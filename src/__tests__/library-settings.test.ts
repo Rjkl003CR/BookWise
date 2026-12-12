@@ -8,6 +8,7 @@ import libraryReducer, {
   saveLibraryBook,
 } from '@/features/library/library-slice';
 import settingsReducer, {
+  hydrateSettings,
   setThemePreference,
 } from '@/features/settings/settings-slice';
 import onboardingReducer, {
@@ -67,6 +68,10 @@ describe('theme preference persistence', () => {
       'bookwise.settings.v1',
       JSON.stringify('dark'),
     );
+
+    const freshStore = configureStore({ reducer: { settings: settingsReducer } });
+    await freshStore.dispatch(hydrateSettings()).unwrap();
+    expect(freshStore.getState().settings.themePreference).toBe('dark');
   });
 });
 
